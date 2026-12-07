@@ -2,7 +2,7 @@
    Halaman: jaringan dulu, cadangan dari cache (jadi pembaruan langsung terlihat).
    File statis: tampil dari cache lalu diperbarui di latar belakang.
    Naikkan CACHE_VERSION setiap kali ada rilis besar. */
-const CACHE_VERSION = 'v130-financial-nav-motion-refresh';
+const CACHE_VERSION = 'v132-repository-structure-audit';
 const CACHE = 'pratama-space-' + CACHE_VERSION;
 const CORE = [
   './', 'index.html', 'belajar.html', 'flashcards.html', 'kosakata.html', 'tatabahasa.html',
@@ -21,7 +21,7 @@ const CORE = [
   'scripts/features/learning/belajar.js', 'scripts/features/learning/flashcards.js', 'scripts/features/learning/vocab.js',
   'scripts/features/learning/tata.js', 'scripts/features/learning/kanji-learning.js', 'scripts/features/learning/academy-data.js',
   'scripts/effects/motion/kanji-motion.js', 'scripts/features/community/community.js', 'scripts/features/community/ranking.js',
-  'scripts/features/finance/financial-access.js', 'scripts/features/finance/jpy-market.js', 'scripts/features/finance/crypto-replay.js',
+  'scripts/features/finance/financial-access.js', 'scripts/features/finance/jpy-market.js', 'scripts/features/finance/financial-motion.js', 'scripts/features/finance/crypto-replay.js',
   'scripts/features/finance/replay-enhancements.js', 'scripts/features/finance/replay-terminal.js',
   'scripts/features/shopping/shopping.js', 'scripts/features/profile/settings.js', 'scripts/features/workspace/workspace-timer.js',
   'scripts/services/supabase/supabase-config.js', 'scripts/services/finance/forex-api-config.js',
