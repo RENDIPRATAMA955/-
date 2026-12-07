@@ -22,3 +22,40 @@
 .jpy-refresh{padding:7px 11px;border:1px solid rgba(109,220,255,.25);border-radius:999px;background:rgba(109,220,255,.07);color:#bcecff;font:inherit;font-size:.65rem;font-weight:750;cursor:pointer}
 .jpy-refresh:disabled{opacity:.5;cursor:wait}
 @media(min-width:560px){.jpy-market-card{grid-template-columns:minmax(0,1fr) minmax(250px,.9fr);align-items:center}.jpy-market-summary{padding:8px 4px}.jpy-market-top{grid-column:1/-1}.jpy-market-foot{grid-column:1/-1}}
+
+
+/* Kurs panel: a focused market instrument rather than a plain data box */
+.jpy-market-card{position:relative;isolation:isolate;padding:clamp(17px,3vw,25px);border:1px solid rgba(109,190,255,.24);border-radius:23px;background:radial-gradient(ellipse at 5% 0%,rgba(40,139,203,.19),transparent 48%),linear-gradient(145deg,rgba(13,27,48,.96),rgba(6,13,27,.97));box-shadow:0 24px 65px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.08)}
+.jpy-market-card:before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:linear-gradient(120deg,rgba(255,255,255,.055),transparent 35%,rgba(89,196,255,.035));pointer-events:none}
+.jpy-market-top{align-items:center;padding-bottom:13px;border-bottom:1px solid rgba(151,190,231,.12)}
+.jpy-market-pair{font-size:.78rem;letter-spacing:.12em}
+.jpy-market-live{box-shadow:0 0 22px rgba(85,220,175,.08)}
+.jpy-market-summary{padding:9px 4px 13px}
+.jpy-rate-label{text-transform:uppercase;letter-spacing:.14em;font-weight:800;font-size:.62rem}
+.jpy-rate-value{font-size:clamp(2.35rem,8vw,3.45rem);line-height:1.02;margin-top:11px;color:#f5fbff;text-shadow:0 0 30px rgba(91,202,255,.16);font-variant-numeric:tabular-nums}
+.jpy-rate-unit{font-size:.72rem;letter-spacing:.04em}
+.jpy-market-meta{max-width:520px}
+.jpy-converter{gap:14px;padding:17px;border-radius:18px;border-color:rgba(117,196,255,.2);background:linear-gradient(145deg,rgba(12,29,51,.88),rgba(5,14,29,.78));box-shadow:inset 0 1px rgba(255,255,255,.055),0 12px 30px rgba(0,0,0,.15)}
+.jpy-converter-title{display:flex;align-items:center;gap:9px;font-size:.78rem;color:#e1f4ff}
+.jpy-converter-title:before{content:"↔";display:grid;place-items:center;width:25px;height:25px;border:1px solid rgba(109,220,255,.25);border-radius:8px;background:rgba(58,167,222,.12);color:#80e3ff}
+.jpy-converter label{font-size:.69rem;color:#b3c7e2}
+.jpy-converter input,.jpy-converter select{border-radius:12px;border-color:rgba(164,201,242,.22);background:rgba(3,12,27,.9);transition:border-color .2s,box-shadow .2s,transform .2s}
+.jpy-converter input:focus,.jpy-converter select:focus{transform:translateY(-1px);border-color:#72dfff;box-shadow:0 0 0 3px rgba(109,220,255,.13),0 8px 24px rgba(19,144,204,.1)}
+.jpy-converter-result{padding:15px;border-radius:14px;background:linear-gradient(115deg,rgba(29,101,171,.25),rgba(8,146,157,.17));box-shadow:inset 0 1px rgba(255,255,255,.07)}
+.jpy-converter-result output{font-variant-numeric:tabular-nums;text-shadow:0 0 24px rgba(95,220,255,.15)}
+.jpy-market-foot{padding-top:13px;border-top:1px solid rgba(151,190,231,.12)}
+.jpy-market-foot .jpy-market-meta{flex:1;min-width:200px}
+.jpy-market-foot a{color:#82dfff;text-decoration:none;font-weight:750}
+.jpy-market-foot a:hover{text-decoration:underline}
+.jpy-refresh{min-height:38px;padding:8px 14px;border-color:rgba(111,219,255,.35);background:linear-gradient(110deg,rgba(38,112,174,.2),rgba(13,154,158,.15));transition:transform .2s,box-shadow .2s,background .2s}
+.jpy-refresh:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(37,155,205,.14)}
+.jpy-refresh:active{transform:scale(.97)}
+:root[data-app-theme="light"] .jpy-market-card{background:radial-gradient(ellipse at 5% 0%,rgba(40,139,203,.12),transparent 48%),linear-gradient(145deg,#f9fcff,#eaf2fb);border-color:#c6d9eb}
+:root[data-app-theme="light"] .jpy-rate-value{color:#142d48;text-shadow:none}
+:root[data-app-theme="light"] .jpy-market-pair{color:#244461}
+:root[data-app-theme="light"] .jpy-converter{background:linear-gradient(145deg,#fff,#f0f6fc);border-color:#cbdceb}
+:root[data-app-theme="light"] .jpy-converter-title{color:#203d5a}
+:root[data-app-theme="light"] .jpy-converter label{color:#526983}
+:root[data-app-theme="light"] .jpy-converter input,:root[data-app-theme="light"] .jpy-converter select{background:#fff;color:#18324d;border-color:#cbd9e8}
+:root[data-app-theme="light"] .jpy-converter-result{background:linear-gradient(115deg,#e5f2ff,#e4f8f5);border-color:#c4e0ee}
+:root[data-app-theme="light"] .jpy-converter-result output{color:#075a79}

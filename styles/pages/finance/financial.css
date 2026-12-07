@@ -57,3 +57,21 @@
 :root[data-app-theme="light"] .financial-replay-content .crypto-home-tags span{color:#36516e;background:#fff;border-color:#d4dfeb}
 @media(max-width:700px){.financial-replay-content{grid-template-columns:1fr;gap:15px;padding:0}.financial-replay-card .terminal-preview{min-height:130px}.financial-replay-content .crypto-home-copy{padding:0 2px}.financial-replay-content .crypto-home-copy h3{font-size:1.35rem}.terminal-instrument strong{font-size:12px}.terminal-price strong{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.terminal-live i,.terminal-candles .candle{animation:none!important}.financial-replay-content .crypto-home-button{transition:none}}
+
+
+/* Financial content experience — layered glass, clear hierarchy, restrained motion */
+.financial-page>.as-kicker{margin-bottom:10px}
+.financial-page>.as-title{background:linear-gradient(105deg,#f5fbff 5%,#8bdfff 48%,#a8baff 92%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 10px 36px rgba(67,153,255,.12)}
+.financial-page>.as-lead{max-width:660px;color:#b2bfd4}
+.financial-page>.as-heading{display:flex;align-items:center;gap:10px;margin-top:34px;margin-bottom:13px;color:#a9c7e8;font-size:.68rem;letter-spacing:.16em}
+.financial-page>.as-heading:before{content:"";width:23px;height:1px;background:linear-gradient(90deg,#62d9ff,transparent);box-shadow:0 0 12px #62d9ff66}
+.financial-page>.as-heading:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(126,177,226,.2),transparent)}
+.financial-page .as-card{box-shadow:0 20px 52px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.07)}
+.finance-reveal{opacity:0;transform:translate3d(0,22px,0) scale(.985);filter:blur(5px);transition:opacity .65s ease,transform .7s cubic-bezier(.2,.75,.25,1),filter .65s ease}
+.finance-reveal.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:none}
+.financial-page>.as-kicker.finance-reveal{transition-delay:0ms}
+.financial-page>.as-title.finance-reveal{transition-delay:65ms}
+.financial-page>.as-lead.finance-reveal{transition-delay:110ms}
+.financial-page>.as-heading.finance-reveal{transition-delay:0ms}
+.financial-page>.as-card.finance-reveal{transition-delay:90ms}
+@media(prefers-reduced-motion:reduce){.finance-reveal,.finance-reveal.is-visible{opacity:1;transform:none;filter:none;transition:none}}
