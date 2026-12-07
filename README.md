@@ -6,7 +6,7 @@ PRATAMA SPACE adalah *Personal Learning Space* yang dirancang dan dikembangkan o
 
 Bukan hanya halaman portofolio. PRATAMA SPACE dibuat sebagai ruang digital yang bisa digunakan: belajar sedikit demi sedikit, menguji pemahaman, mencatat ide, menyusun tugas, mengikuti perkembangan, dan mengeksplorasi teknologi.
 
-🌐 **Buka website:** https://rendipratama955.github.io/PUSATKITA/
+🌐 **Buka website:** [https://rendipratama955.github.io/PUSATKITA/](https://rendipratama955.github.io/-/)
 
 ---
 
