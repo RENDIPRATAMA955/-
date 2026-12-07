@@ -1,0 +1,274 @@
+/* PRATAMA SPACE — shared visual system for every secondary page.
+   Keeps each feature's identity while aligning page width, spacing, headings and surfaces. */
+
+body.site-page {
+  padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px));
+  overflow-x: clip;
+}
+
+body.site-page main {
+  width: min(1120px, calc(100% - 40px));
+  margin-right: auto;
+  margin-left: auto;
+  min-width: 0;
+}
+
+body.site-page main.as-page {
+  width: min(920px, calc(100% - 40px));
+  padding-top: 112px;
+  padding-bottom: 12px;
+}
+
+body.site-page main.kanji-shell {
+  width: min(1080px, calc(100% - 40px));
+  margin: 112px auto 90px;
+}
+
+body.site-page main.community-shell {
+  width: min(960px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 112px 0 36px;
+}
+
+body.site-page main.replay-page {
+  width: min(1200px, calc(100% - 40px));
+  margin: 112px auto 88px;
+}
+
+body.site-page main.shopping-page {
+  width: min(820px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 112px 0 36px;
+}
+
+body.site-page main:not([class]) {
+  width: min(1000px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+body.site-page main:not([class]) > .content-section {
+  width: 100%;
+  min-height: 0;
+  padding: 112px 0 28px;
+}
+
+body.site-page main:not([class]) > .about-platform {
+  width: 100%;
+  padding-top: 112px;
+}
+
+body.site-page .section-heading {
+  margin-bottom: 22px;
+}
+
+body.site-page .section-heading h2,
+body.site-page .overview-head h2,
+body.site-page .ranking-panel-head h2 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+body.site-page .section-heading h2 {
+  font-size: clamp(1.35rem, 3.8vw, 1.85rem);
+  letter-spacing: -.045em;
+}
+
+body.site-page .community-title,
+body.site-page .replay-heading h1,
+body.site-page .shopping-heading h1,
+body.site-page .hero-copy h1,
+body.site-page .as-title {
+  text-wrap: balance;
+}
+
+body.site-page .community-title,
+body.site-page .replay-heading h1,
+body.site-page .shopping-heading h1,
+body.site-page .as-title {
+  letter-spacing: -.055em;
+}
+
+body.site-page .community-lead,
+body.site-page .shopping-heading p,
+body.site-page .replay-heading p,
+body.site-page .workspace-intro {
+  max-width: 680px;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+body.site-page .glass-panel,
+body.site-page .community-panel,
+body.site-page .as-card,
+body.site-page .learning-overview,
+body.site-page .library-section,
+body.site-page .statistics-section,
+body.site-page .study-panel,
+body.site-page .shopping-panel,
+body.site-page .shopping-export-panel,
+body.site-page .replay-panel,
+body.site-page .ranking-podium-panel,
+body.site-page .ranking-list-panel,
+body.site-page .workspace-card {
+  border-radius: 20px;
+}
+
+body.site-page input,
+body.site-page select,
+body.site-page textarea,
+body.site-page button {
+  font-family: inherit;
+}
+
+body.site-page :focus-visible {
+  outline-color: var(--cyan, #6ddcff);
+  outline-offset: 3px;
+}
+
+body.site-page footer {
+  width: min(1000px, calc(100% - 40px));
+  margin: 34px auto 0;
+  padding-bottom: max(30px, env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 760px) {
+  body.site-page main,
+  body.site-page main.as-page,
+  body.site-page main.kanji-shell,
+  body.site-page main.community-shell,
+  body.site-page main.replay-page,
+  body.site-page main.shopping-page,
+  body.site-page main:not([class]) {
+    width: calc(100% - 32px);
+  }
+
+  body.site-page main.as-page {
+    padding-top: 98px;
+  }
+
+  body.site-page main.kanji-shell {
+    margin-top: 98px;
+  }
+
+  body.site-page main.community-shell {
+    padding-top: 98px;
+  }
+
+  body.site-page main.replay-page {
+    margin-top: 98px;
+  }
+
+  body.site-page main.shopping-page {
+    padding-top: 98px;
+  }
+
+  body.site-page main:not([class]) > .content-section,
+  body.site-page main:not([class]) > .about-platform {
+    padding-top: 98px;
+  }
+
+  body.site-page .section-heading {
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  body.site-page .replay-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  body.site-page .stats-grid,
+  body.site-page .learning-actions,
+  body.site-page .card-grid {
+    gap: 9px;
+  }
+
+  body.site-page footer {
+    width: calc(100% - 32px);
+    margin-top: 26px;
+  }
+}
+
+@media (max-width: 520px) {
+  body.site-page .kanji-hero {
+    padding: 22px 18px;
+    border-radius: 21px;
+  }
+
+  body.site-page .hero-copy {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  body.site-page .hero-copy h1 {
+    font-size: clamp(2rem, 10vw, 3rem);
+  }
+
+  body.site-page .hero-kanji {
+    font-size: clamp(4rem, 19vw, 6rem);
+  }
+
+  body.site-page .stats-grid,
+  body.site-page .learning-actions,
+  body.site-page .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.site-page .library-tools,
+  body.site-page .toolbar {
+    flex-direction: column;
+  }
+
+  body.site-page .library-tools select,
+  body.site-page .filter-wrap select {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  body.site-page .shopping-input-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  body.site-page .shopping-input-row > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  body.site-page .smiles-methods {
+    grid-template-columns: 1fr;
+  }
+
+  body.site-page .ranking-podium {
+    gap: 7px;
+  }
+
+  body.site-page .ranking-podium-card {
+    padding-right: 5px;
+    padding-left: 5px;
+  }
+
+  body.site-page .community-panel,
+  body.site-page .as-card,
+  body.site-page .learning-overview,
+  body.site-page .library-section,
+  body.site-page .statistics-section,
+  body.site-page .study-panel,
+  body.site-page .shopping-panel,
+  body.site-page .shopping-export-panel,
+  body.site-page .replay-panel,
+  body.site-page .workspace-card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.site-page *,
+  body.site-page *::before,
+  body.site-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
