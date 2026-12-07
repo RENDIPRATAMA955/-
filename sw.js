@@ -2,7 +2,7 @@
    Halaman: jaringan dulu, cadangan dari cache (jadi pembaruan langsung terlihat).
    File statis: tampil dari cache lalu diperbarui di latar belakang.
    Naikkan CACHE_VERSION setiap kali ada rilis besar. */
-const CACHE_VERSION = 'v129-cache-refresh-after-path-audit';
+const CACHE_VERSION = 'v130-financial-nav-motion-refresh';
 const CACHE = 'pratama-space-' + CACHE_VERSION;
 const CORE = [
   './', 'index.html', 'belajar.html', 'flashcards.html', 'kosakata.html', 'tatabahasa.html',

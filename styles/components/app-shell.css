@@ -501,3 +501,12 @@ header.topbar.is-hidden,.topbar.is-hidden{
 @media(prefers-reduced-motion:reduce){
   header.topbar,.topbar{transition:none!important}
 }
+
+
+/* Navigation readability + Liquid Glass interaction safeguard. */
+.as-tabbar .as-tab{color:#c4d2e8;font-size:9px;font-weight:750;line-height:1.15}
+.as-tabbar .as-tab span{position:relative;z-index:2;display:block;max-width:100%;color:inherit;opacity:1;visibility:visible;white-space:nowrap}
+.as-tabbar .as-tab svg{position:relative;z-index:2;color:inherit;stroke:currentColor}
+.as-tabbar .as-tab.is-active{color:#f2fbff}
+.as-tabbar .as-tab.is-active span{text-shadow:0 0 9px rgba(109,220,255,.28)}
+@media(max-width:390px){.as-tabbar .as-tab{font-size:8px;letter-spacing:0}}
