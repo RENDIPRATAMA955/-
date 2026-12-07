@@ -121,30 +121,30 @@ PRATAMA-SPACE/
 - Profil: `profil.html`, `tentang.html`, `keahlian.html`, `proyek.html`, `kontak.html`
 
 ### JavaScript
-- Core dan shell: `app-shell.js`, `app.js`, `chrome.js`, `page-navigation.js`, `i18n.js`, `sound-manager.js`, `settings.js`
-- Autentikasi dan sinkronisasi: `auth-gate.js`, `supabase-config.js`, `academy-data.js`
-- Learning: `belajar.js`, `flashcards.js`, `kanji-learning.js`, `kanji-motion.js`, `vocab.js`, `tata.js`
-- Community dan ranking: `community.js`, `ranking.js`
-- Workspace: `workspace-timer.js`
-- Finance: `financial-access.js`, `crypto-replay.js`, `replay-enhancements.js`, `replay-terminal.js`, `jpy-market.js`, `oanda-worker.js`, `twelvedata-worker.js`
-- Shopping: `shopping.js`
+- Core dan shell: `scripts/core/app-shell.js`, `scripts/core/app.js`, `scripts/core/chrome.js`, `scripts/core/page-navigation.js`, `scripts/core/i18n.js`, `scripts/core/sound-manager.js`, `scripts/features/profile/settings.js`
+- Autentikasi dan sinkronisasi: `scripts/core/auth-gate.js`, `scripts/services/supabase/supabase-config.js`, `scripts/features/learning/academy-data.js`
+- Learning: `scripts/features/learning/belajar.js`, `scripts/features/learning/flashcards.js`, `scripts/features/learning/kanji-learning.js`, `scripts/effects/motion/kanji-motion.js`, `scripts/features/learning/vocab.js`, `scripts/features/learning/tata.js`
+- Community dan ranking: `scripts/features/community/community.js`, `scripts/features/community/ranking.js`
+- Workspace: `scripts/features/workspace/workspace-timer.js`
+- Finance: `scripts/features/finance/financial-access.js`, `scripts/features/finance/crypto-replay.js`, `scripts/features/finance/replay-enhancements.js`, `scripts/features/finance/replay-terminal.js`, `scripts/features/finance/jpy-market.js`, `oanda-worker.js`, `twelvedata-worker.js`
+- Shopping: `scripts/features/shopping/shopping.js`
 
 ### CSS
-- Fondasi dan layout: `style.css`, `multipage.css`, `chrome.css`, `app-shell.css`
-- Efek: `liquid-glass.css`, `kanji-motion.css`
-- Learning: `flashcards.css`, `kanji-learning.css`, `kanji-card-design.css`
-- Community/ranking: `community.css`, `ranking.css`, `smiles-guide.css`
-- Workspace: `workspace-timer.css`
-- Finance: `financial.css`, `crypto-replay.css`, `replay-enhancements.css`, `replay-terminal.css`, `replay-fullscreen.css`, `jpy-market.css`
-- Shopping: `shopping.css`
+- Fondasi dan layout: `styles/core/style.css`, `styles/layout/multipage.css`, `styles/layout/chrome.css`, `styles/components/app-shell.css`
+- Efek: `styles/effects/liquid-glass/liquid-glass.css`, `styles/effects/motion/kanji-motion.css`
+- Learning: `styles/pages/learning/flashcards.css`, `styles/pages/learning/kanji-learning.css`, `styles/pages/learning/kanji-card-design.css`
+- Community/ranking: `styles/pages/community/community.css`, `styles/pages/community/ranking.css`, `styles/pages/finance/smiles-guide.css`
+- Workspace: `styles/pages/workspace/workspace-timer.css`
+- Finance: `styles/pages/finance/financial.css`, `styles/pages/finance/crypto-replay.css`, `styles/pages/finance/replay-enhancements.css`, `styles/pages/finance/replay-terminal.css`, `styles/pages/finance/replay-fullscreen.css`, `styles/pages/finance/jpy-market.css`
+- Shopping: `styles/pages/shopping/shopping.css`
 
 ### Data, database, aset, dan dokumentasi
-- Data materi: `kanji-n4-data.js`, `vocab-n4-data.js`, `vocab-n5-data.js`, `tata-n5-data.js`, `academy-data.js`
-- JSON data: `berita.json`, `data/smiles-jpy-idr.json`
+- Data materi: `data/kanji/kanji-n4-data.js`, `data/vocabulary/vocab-n4-data.js`, `data/vocabulary/vocab-n5-data.js`, `data/grammar/tata-n5-data.js`, `scripts/features/learning/academy-data.js`
+- JSON data: `data/configuration/berita.json`, `data/smiles-jpy-idr.json`
 - SQL: `database/schema/*.sql`, `supabase/migrations/*.sql`
-- Konfigurasi API: `forex-api-config.js`, `idr-api-config.js`
+- Konfigurasi API: `scripts/services/finance/forex-api-config.js`, `scripts/services/finance/idr-api-config.js`
 - Dokumentasi: `docs/architecture/DESIGN_NOTES.md`, `docs/features/FOREX_SETUP.md`, `docs/database/SUPABASE_SETUP.md`
-- Aset: `assets/`, `icons/`, `foto-rendi.png`, `musik.mp3`, dan dua gambar unggahan di root.
+- Aset: `assets/`, `icons/`, `assets/images/foto-rendi.png`, `assets/audio/musik.mp3`, dan dua gambar unggahan di root.
 
 ## Status migrasi
 

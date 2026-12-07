@@ -46,7 +46,7 @@ Setelah mengubah file CSS atau JS, naikkan `CACHE_VERSION` di `sw.js` supaya per
 ## Tampilan
 
 - Tema gelap futuristik dengan panel kaca (glassmorphism).
-- Tab bawah di semua halaman, dibuat oleh `app-shell.js`. Sub-halaman Profil punya tombol kembali.
+- Tab bawah di semua halaman, dibuat oleh `scripts/core/app-shell.js`. Sub-halaman Profil punya tombol kembali.
 - Perpindahan halaman halus di browser yang mendukung View Transitions. Browser lain berpindah seperti biasa.
 - Penyesuaian layar ponsel dan desktop, termasuk area aman iPhone.
 
@@ -61,24 +61,24 @@ Setelah mengubah file CSS atau JS, naikkan `CACHE_VERSION` di `sw.js` supaya per
 
 - `index.html`, `flashcards.html`, `workspace.html`, `guestbook.html`, `profil.html`: lima tab utama.
 - `tentang.html`, `keahlian.html`, `proyek.html`, `kontak.html`: sub-halaman Profil.
-- `app-shell.css` dan `app-shell.js`: tab bawah, dashboard, hub Profil, tombol pasang, dan pendaftaran service worker.
-- `chrome.css` dan `chrome.js`: bingkai yang sama di semua halaman (navbar, menu, pemutar musik, latar bintang, footer). Ubah tampilan bingkai cukup di sini. Di HTML, `chrome.css` harus dimuat tepat setelah `style.css`.
-- `style.css` dan `multipage.css`: gaya visual umum. `flashcards.css`: gaya khusus Flashcards.
-- `app.js`: timer, catatan, tugas, dan Guestbook. `flashcards.js`: logika Flashcards.
-- `page-navigation.js`: membuka setiap halaman dari atas.
+- `styles/components/app-shell.css` dan `scripts/core/app-shell.js`: tab bawah, dashboard, hub Profil, tombol pasang, dan pendaftaran service worker.
+- `styles/layout/chrome.css` dan `scripts/core/chrome.js`: bingkai yang sama di semua halaman (navbar, menu, pemutar musik, latar bintang, footer). Ubah tampilan bingkai cukup di sini. Di HTML, `styles/layout/chrome.css` harus dimuat tepat setelah `styles/core/style.css`.
+- `styles/core/style.css` dan `styles/layout/multipage.css`: gaya visual umum. `styles/pages/learning/flashcards.css`: gaya khusus Flashcards.
+- `scripts/core/app.js`: timer, catatan, tugas, dan Guestbook. `scripts/features/learning/flashcards.js`: logika Flashcards.
+- `scripts/core/page-navigation.js`: membuka setiap halaman dari atas.
 - `manifest.webmanifest`, `sw.js`, `icons/`: PWA.
-- `supabase-config.js`, `database/schema/supabase-schema.sql`, `database/schema/community-schema.sql`, `docs/database/SUPABASE_SETUP.md`: konfigurasi Supabase dan migrasi komunitas.\n- `community.js`, `community.css`: Google Auth, profil publik, komentar, balasan, dan pencarian pengguna.
-- `foto-rendi.png`, `musik.mp3`: aset.
+- `scripts/services/supabase/supabase-config.js`, `database/schema/supabase-schema.sql`, `database/schema/community-schema.sql`, `docs/database/SUPABASE_SETUP.md`: konfigurasi Supabase dan migrasi komunitas.\n- `scripts/features/community/community.js`, `styles/pages/community/community.css`: Google Auth, profil publik, komentar, balasan, dan pencarian pengguna.
+- `assets/images/foto-rendi.png`, `assets/audio/musik.mp3`: aset.
 
 ## PRATAMA ACADEMY — Kanji N5 dan N4
 
 Halaman belajar Kanji menyediakan pemilih JLPT N5/N4 dalam satu tampilan. Materi, progres, statistik, dan riwayat koreksi disimpan terpisah untuk setiap tingkat. XP dan level akun tetap digunakan bersama.
 
-- `kanji-learning.js`: logika flashcard, quiz, review, progres, dan koreksi untuk tingkat aktif.
-- `kanji-n4-data.js`: 200 Kanji kurasi N4.
+- `scripts/features/learning/kanji-learning.js`: logika flashcard, quiz, review, progres, dan koreksi untuk tingkat aktif.
+- `data/kanji/kanji-n4-data.js`: 200 Kanji kurasi N4.
 - `flashcards.html`: pemilih tingkat JLPT dan tampilan belajar.
-- `kanji-learning.css`: gaya halaman belajar dan pemilih tingkat.
-- `academy-data.js`: sinkronisasi riwayat koreksi ke Supabase.
+- `styles/pages/learning/kanji-learning.css`: gaya halaman belajar dan pemilih tingkat.
+- `scripts/features/learning/academy-data.js`: sinkronisasi riwayat koreksi ke Supabase.
 - `supabase/migrations/20261202_kanji_corrections.sql`: tabel, indeks, trigger, dan kebijakan Row Level Security.
 
 ### Catatan sumber data
@@ -112,7 +112,7 @@ Riwayat kesalahan disimpan lokal sebagai cadangan dan disinkronkan ke Supabase s
 
 Login Google, profil publik, dan komentar menggunakan Supabase. Ikuti langkah pada `docs/database/SUPABASE_SETUP.md`. File skema tersedia pada:
 
-- `supabase-config.js`
+- `scripts/services/supabase/supabase-config.js`
 - `database/schema/supabase-schema.sql`
 - `docs/database/SUPABASE_SETUP.md`
 

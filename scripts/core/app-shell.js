@@ -5,9 +5,9 @@
   'use strict';
 
   // Shared audio manager: available to every page using the application shell.
-  if (!document.querySelector('script[data-pratama-sound],script[src="sound-manager.js"]')) {
+  if (!document.querySelector('script[data-pratama-sound],script[src="scripts/core/sound-manager.js"]')) {
     const soundScript = document.createElement('script');
-    soundScript.src = 'sound-manager.js';
+    soundScript.src = 'scripts/core/sound-manager.js';
     soundScript.dataset.pratamaSound = 'true';
     document.head.append(soundScript);
   }
@@ -548,7 +548,7 @@
       render();
     }));
     more.addEventListener('click', () => { expanded = !expanded; render(); });
-    fetch('berita.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
+    fetch('data/configuration/berita.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
       items = Array.isArray(d.items) ? d.items : [];
       if (d.updated) meta.textContent = 'Diperbarui ' + ago(d.updated);
     }).catch(() => { meta.textContent = 'Berita belum bisa dimuat.'; }).finally(render);

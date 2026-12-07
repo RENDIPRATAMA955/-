@@ -79,7 +79,7 @@
   const configReady = () => new Promise((resolve) => {
     if (window.PUSATKITA_SUPABASE_CONFIG && window.PUSATKITA_SUPABASE_CONFIG.url) return resolve(window.PUSATKITA_SUPABASE_CONFIG);
     const s = document.createElement('script');
-    s.src = 'supabase-config.js';
+    s.src = 'scripts/services/supabase/supabase-config.js';
     s.onload = () => resolve(window.PUSATKITA_SUPABASE_CONFIG || {});
     s.onerror = () => resolve({});
     document.head.append(s);
