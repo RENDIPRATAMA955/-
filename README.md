@@ -18,7 +18,7 @@ PRATAMA SPACE dibuat seperti aplikasi: ada **tab bawah** yang selalu tampil dan 
 | **Komunitas** | `guestbook.html` | Diskusi publik: komentar dan balasan. Pengunjung dapat membaca; login Google diperlukan untuk menulis. |
 | **Profil** | `profil.html` | Profil publik, ID permanen, username unik, edit nama/foto/bio, dan pencarian pengguna. |
 
-Belajar, Workspace, dan Profil memerlukan **login Google**; tanpa login tampil blur dengan ajakan masuk, dan data tersinkron ke akun setelah login (lihat `SUPABASE_SETUP.md`).
+Belajar, Workspace, dan Profil memerlukan **login Google**; tanpa login tampil blur dengan ajakan masuk, dan data tersinkron ke akun setelah login (lihat `docs/database/SUPABASE_SETUP.md`).
 
 Dashboard membaca data yang sama dengan Flashcards dan Workspace (disimpan di browser), jadi progres langsung terlihat di Beranda. Tanpa login: data tersimpan per perangkat.
 
@@ -67,7 +67,7 @@ Setelah mengubah file CSS atau JS, naikkan `CACHE_VERSION` di `sw.js` supaya per
 - `app.js`: timer, catatan, tugas, dan Guestbook. `flashcards.js`: logika Flashcards.
 - `page-navigation.js`: membuka setiap halaman dari atas.
 - `manifest.webmanifest`, `sw.js`, `icons/`: PWA.
-- `supabase-config.js`, `supabase-schema.sql`, `community-schema.sql`, `SUPABASE_SETUP.md`: konfigurasi Supabase dan migrasi komunitas.\n- `community.js`, `community.css`: Google Auth, profil publik, komentar, balasan, dan pencarian pengguna.
+- `supabase-config.js`, `database/schema/supabase-schema.sql`, `database/schema/community-schema.sql`, `docs/database/SUPABASE_SETUP.md`: konfigurasi Supabase dan migrasi komunitas.\n- `community.js`, `community.css`: Google Auth, profil publik, komentar, balasan, dan pencarian pengguna.
 - `foto-rendi.png`, `musik.mp3`: aset.
 
 ## PRATAMA ACADEMY — Kanji N5 dan N4
@@ -110,11 +110,11 @@ Riwayat kesalahan disimpan lokal sebagai cadangan dan disinkronkan ke Supabase s
 
 ## Konfigurasi Akun dan Komunitas
 
-Login Google, profil publik, dan komentar menggunakan Supabase. Ikuti langkah pada `SUPABASE_SETUP.md`. File skema tersedia pada:
+Login Google, profil publik, dan komentar menggunakan Supabase. Ikuti langkah pada `docs/database/SUPABASE_SETUP.md`. File skema tersedia pada:
 
 - `supabase-config.js`
-- `supabase-schema.sql`
-- `SUPABASE_SETUP.md`
+- `database/schema/supabase-schema.sql`
+- `docs/database/SUPABASE_SETUP.md`
 
 Jangan pernah memasukkan secret key atau kredensial privat ke dalam kode frontend maupun repositori publik. Gunakan hanya kunci publik yang memang dirancang untuk penggunaan client-side dan atur Row Level Security (RLS) pada Supabase.
 

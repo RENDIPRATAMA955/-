@@ -17,7 +17,7 @@ Dokumen ini menjadi peta resmi pengelompokan repository.
 ## Struktur target
 
 ```text
-PUSATKITA/
+PRATAMA-SPACE/
 ├── index.html
 ├── manifest.webmanifest
 ├── sw.js
@@ -141,9 +141,9 @@ PUSATKITA/
 ### Data, database, aset, dan dokumentasi
 - Data materi: `kanji-n4-data.js`, `vocab-n4-data.js`, `vocab-n5-data.js`, `tata-n5-data.js`, `academy-data.js`
 - JSON data: `berita.json`, `data/smiles-jpy-idr.json`
-- SQL: `supabase-schema.sql`, `community-schema.sql`, `supabase/migrations/*.sql`
+- SQL: `database/schema/*.sql`, `supabase/migrations/*.sql`
 - Konfigurasi API: `forex-api-config.js`, `idr-api-config.js`
-- Dokumentasi: `CATATAN-DESAIN.md`, `FOREX-SETUP.md`, `SUPABASE_SETUP.md`
+- Dokumentasi: `docs/architecture/DESIGN_NOTES.md`, `docs/features/FOREX_SETUP.md`, `docs/database/SUPABASE_SETUP.md`
 - Aset: `assets/`, `icons/`, `foto-rendi.png`, `musik.mp3`, dan dua gambar unggahan di root.
 
 ## Status migrasi
