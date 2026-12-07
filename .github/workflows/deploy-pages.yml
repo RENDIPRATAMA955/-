@@ -21,11 +21,14 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
+      - name: Download repository snapshot
+        run: |
+          set -euo pipefail
+          mkdir -p source
+          curl --fail --location --retry 3 \
+            --output "$RUNNER_TEMP/source.tar.gz" \
+            "https://api.github.com/repos/RENDIPRATAMA955/-/tarball/${GITHUB_SHA}"
+          tar -xzf "$RUNNER_TEMP/source.tar.gz" --strip-components=1 -C source
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -34,9 +37,11 @@ jobs:
 
       - name: Assemble static website
         run: |
+          set -euo pipefail
           mkdir -p _site
-          rsync -a --exclude='.git' --exclude='pages' --exclude='_site' ./ _site/
-          cp pages/*.html _site/
+          rsync -a --exclude='.git' --exclude='pages' --exclude='_site' source/ _site/
+          cp source/pages/*.html _site/
+          test -f _site/index.html
 
       - name: Upload website files
         uses: actions/upload-pages-artifact@v3
