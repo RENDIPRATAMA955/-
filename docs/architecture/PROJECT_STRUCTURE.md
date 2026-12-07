@@ -4,9 +4,10 @@ Dokumen ini menjelaskan struktur aktual repository `RENDIPRATAMA955/-`. Reposito
 
 ## Prinsip penataan
 
-- File HTML publik tetap di root. Nama file seperti `index.html`, `belajar.html`, dan `workspace.html` adalah URL yang sudah digunakan situs; memindahkannya akan mengubah URL publik.
-- `manifest.webmanifest` dan `sw.js` tetap di root sebagai entry point PWA.
-- CSS ditempatkan di `styles/`, JavaScript runtime di `scripts/`, data materi di `data/`, dan media di `assets/`.
+- Sumber 16 halaman HTML disimpan di `pages/` dan dikelompokkan berdasarkan nama halaman.
+- Workflow GitHub Pages menyalin HTML dari `pages/` ke root artefak deployment. Karena itu URL publik seperti `/index.html`, `/belajar.html`, dan `/workspace.html` tetap sama.
+- `manifest.webmanifest` dan `sw.js` tetap di root repository dan artefak deployment sebagai entry point PWA.
+- CSS ditempatkan di `styles/`, JavaScript runtime dan tooling di `scripts/`, data materi di `data/`, dan media di `assets/`.
 - Skema SQL aplikasi berada di `database/schema/`. Migrasi yang dikelola Supabase CLI tetap di `supabase/migrations/`.
 - Workflow otomatis hanya mengelola repository ini. Workflow penyalinan dari repository lain sudah dihapus.
 
@@ -14,10 +15,11 @@ Dokumen ini menjelaskan struktur aktual repository `RENDIPRATAMA955/-`. Reposito
 
 ```text
 /
-├── *.html                         # halaman publik; sengaja tetap di root
 ├── README.md
 ├── manifest.webmanifest
 ├── sw.js
+├── .github/
+│   └── workflows/
 ├── assets/
 │   ├── audio/
 │   ├── avatars/
@@ -28,10 +30,10 @@ Dokumen ini menjelaskan struktur aktual repository `RENDIPRATAMA955/-`. Reposito
 │   ├── video/
 │   └── pratama-welcome.webp
 ├── data/
-│   ├── configuration/             # berita.json
-│   ├── grammar/                   # data tata bahasa
-│   ├── kanji/                     # data kanji
-│   ├── vocabulary/                # data kosakata
+│   ├── configuration/
+│   ├── grammar/
+│   ├── kanji/
+│   ├── vocabulary/
 │   └── smiles-jpy-idr.json
 ├── database/
 │   ├── migrations/
@@ -43,7 +45,23 @@ Dokumen ini menjelaskan struktur aktual repository `RENDIPRATAMA955/-`. Reposito
 │   ├── changelog/
 │   ├── database/
 │   └── features/
-├── pages/                         # ruang pengembangan halaman modular berikutnya
+├── pages/
+│   ├── index.html
+│   ├── belajar.html
+│   ├── financial.html
+│   ├── flashcards.html
+│   ├── guestbook.html
+│   ├── keahlian.html
+│   ├── kontak.html
+│   ├── kosakata.html
+│   ├── peringkat.html
+│   ├── profil.html
+│   ├── proyek.html
+│   ├── replay.html
+│   ├── shopping.html
+│   ├── tatabahasa.html
+│   ├── tentang.html
+│   └── workspace.html
 ├── scripts/
 │   ├── core/
 │   ├── effects/
@@ -59,7 +77,7 @@ Dokumen ini menjelaskan struktur aktual repository `RENDIPRATAMA955/-`. Reposito
 │   ├── navigation/
 │   └── pages/
 ├── supabase/
-│   └── migrations/                 # dipertahankan untuk kompatibilitas Supabase CLI
+│   └── migrations/
 └── tests/
     ├── components/
     ├── features/
@@ -91,10 +109,28 @@ Dokumen ini menjelaskan struktur aktual repository `RENDIPRATAMA955/-`. Reposito
 - `scripts/services/supabase/`: konfigurasi Supabase.
 - `scripts/services/finance/`: konfigurasi dan source worker untuk layanan market.
 
+## Build dan deployment
+
+Workflow `.github/workflows/deploy-pages.yml` membentuk artefak situs di `_site/`:
+1. Menyalin aset, script, data, stylesheet, konfigurasi, dan file pendukung ke `_site/`.
+2. Menyalin seluruh `pages/*.html` ke root `_site/`.
+3. Mengunggah `_site/` ke GitHub Pages.
+
+Langkah kedua penting: browser tetap menerima HTML di root URL, sehingga path relatif aset, navigasi internal, manifest, dan service worker tetap mengarah ke lokasi publik yang sama.
+
+Untuk preview lokal dengan struktur deployment yang sama, jalankan dari root repository:
+
+```bash
+mkdir -p _site
+rsync -a --exclude='.git' --exclude='pages' --exclude='_site' ./ _site/
+cp pages/*.html _site/
+python -m http.server 8000 --directory _site
+```
+
 ## Referensi dan cache
 
-Setiap pemindahan stylesheet, script, ikon, gambar, atau data harus disertai pembaruan referensi HTML, konfigurasi terkait, dan daftar precache pada `sw.js`. Naikkan `CACHE_VERSION` saat merilis perubahan aset agar perangkat pengguna mengambil cache baru.
+Setiap pemindahan stylesheet, script, ikon, gambar, atau data harus disertai pembaruan referensi halaman, konfigurasi terkait, dan daftar precache pada `sw.js`. Naikkan `CACHE_VERSION` saat merilis perubahan aset agar perangkat pengguna mengambil cache baru.
 
 ## Catatan kompatibilitas
 
-Folder `pages/` disiapkan untuk pemecahan halaman menjadi modul di masa depan. Saat ini, file HTML runtime tidak dipindahkan ke sana karena mempertahankan URL publik adalah prioritas. Folder `database/migrations/` juga disiapkan untuk migrasi umum, sedangkan migrasi Supabase tetap berada di lokasi standar CLI.
+Jangan mengubah workflow deployment menjadi upload langsung dari root repository, karena HTML sekarang berada di `pages/`. Jika workflow tidak membentuk artefak `_site/` dan menyalin halaman ke root artefak, GitHub Pages tidak akan menemukan `index.html` di root situs.

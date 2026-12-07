@@ -59,7 +59,7 @@ Setelah mengubah file CSS atau JS, naikkan `CACHE_VERSION` di `sw.js` supaya per
 
 ## Struktur proyek
 
-- **Halaman publik:** seluruh file HTML tetap berada di root agar URL GitHub Pages, tautan internal, bookmark, dan PWA tidak berubah.
+- **Sumber halaman:** seluruh file HTML dikelompokkan di `pages/`. Workflow deployment menyalinnya ke root artefak GitHub Pages sehingga URL publik, tautan internal, bookmark, dan PWA tetap sama.
 - **Stylesheet:** `styles/` mengelompokkan CSS inti, layout, komponen, efek, serta gaya tiap fitur.
 - **JavaScript:** `scripts/` mengelompokkan core aplikasi, fitur learning/community/finance/workspace, layanan, dan worker.
 - **Materi dan konfigurasi:** `data/` berisi data kanji, kosakata, tata bahasa, berita, dan kurs.
@@ -97,7 +97,7 @@ Riwayat kesalahan disimpan lokal sebagai cadangan dan disinkronkan ke Supabase s
    ```bash
    cd pratama-space-repository
    ```
-3. Buka `index.html` melalui browser atau gunakan ekstensi server lokal seperti Live Server.
+3. Bentuk folder preview dan jalankan server lokal dengan perintah berikut (perlu `rsync` dan Python):\n   ```bash\n   mkdir -p _site\n   rsync -a --exclude='.git' --exclude='pages' --exclude='_site' ./ _site/\n   cp pages/*.html _site/\n   python -m http.server 8000 --directory _site\n   ```\n4. Buka `http://localhost:8000`.
 
 ## Deployment melalui GitHub Pages
 
