@@ -6,9 +6,9 @@ Website ini sebelumnya bernama PUSATKITA. Nama repositori dan beberapa nama inte
 Situs dibuat seperti aplikasi, bukan brosur portofolio. Fitur utamanya belajar (Flashcards kanji), bekerja (Workspace), dan komunitas (Guestbook). Portofolio dan profil jadi satu tab.
 
 ## Navigasi
-- Lima tab bawah: Beranda, Belajar, Workspace, Komunitas, Profil. Dibuat oleh `app-shell.js` di semua halaman, jadi mengubah menu cukup di satu tempat.
+- Lima tab bawah: Beranda, Belajar, Workspace, Komunitas, Profil. Dibuat oleh `scripts/core/app-shell.js` di semua halaman, jadi mengubah menu cukup di satu tempat.
 - Tentang, Keahlian, Proyek, dan Kontak ada di bawah tab Profil dan punya tombol kembali.
-- Bingkai seragam dari navbar sampai tab bawah: header, menu, pemutar musik, latar, dan footer ada di `chrome.css` + `chrome.js`, dipakai semua halaman termasuk Flashcards. Ikon menu HP yang tampil sebagai kotak putih sudah diperbaiki.
+- Bingkai seragam dari navbar sampai tab bawah: header, menu, pemutar musik, latar, dan footer ada di `styles/layout/chrome.css` + `scripts/core/chrome.js`, dipakai semua halaman termasuk Flashcards. Ikon menu HP yang tampil sebagai kotak putih sudah diperbaiki.
 - Setiap tab masih halaman HTML sendiri (bukan satu halaman). Rasa "tanpa reload" datang dari View Transitions (`@view-transition` di `app-shell.css`) dan tab bar yang tetap di tempat.
 
 ## Beranda (dashboard)
@@ -28,7 +28,7 @@ Situs dibuat seperti aplikasi, bukan brosur portofolio. Fitur utamanya belajar (
 - Foto utama: `foto-rendi.png`, dipakai di Profil dan Tentang. Naikkan parameter `?v=` saat foto diganti.
 
 ## PWA
-- `manifest.webmanifest` dan ikon di `icons/` (dibuat dari huruf "P" dengan cincin cyan).
+- `manifest.webmanifest` dan ikon di `assets/icons/` (dibuat dari huruf "P" dengan cincin cyan).
 - `sw.js`: halaman memakai jaringan dulu, file statis memakai cache lalu diperbarui di latar belakang. Audio dan layanan luar (Supabase, Google Fonts) tidak di-cache.
 
 ## Catatan teknis
