@@ -17,7 +17,7 @@ jobs:
         run: |
           git config user.name "pratama-space-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add berita.json
+          git add data/configuration/berita.json
           if git diff --cached --quiet; then echo "Tidak ada berita baru"; else
             git commit -m "Perbarui berita otomatis" && git push
             # push oleh GITHUB_TOKEN tidak memicu workflow lain, jadi situs diterbitkan ulang secara eksplisit

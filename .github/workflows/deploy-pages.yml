@@ -29,10 +29,16 @@ jobs:
         with:
           enablement: true
 
+      - name: Assemble static website
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git' --exclude='pages' --exclude='_site' ./ _site/
+          cp pages/*.html _site/
+
       - name: Upload website files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Publish website
         id: deployment

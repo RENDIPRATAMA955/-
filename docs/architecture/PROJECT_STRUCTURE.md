@@ -1,162 +1,136 @@
-# Arsitektur Folder PRATAMA SPACE
+# Struktur Repository PRATAMA SPACE
 
-Dokumen ini menjadi peta resmi pengelompokan repository.
+Dokumen ini menjelaskan struktur aktual repository `RENDIPRATAMA955/-`. Repository ini dikelola terpisah dari repository `RENDIPRATAMA955/PRATAMA-SPACE`.
 
-## Prinsip
+## Prinsip penataan
 
-- `index.html`, `manifest.webmanifest`, dan `sw.js` tetap di root sebagai entry point PWA/GitHub Pages.
-- Folder `pages/` menampung halaman HTML berdasarkan domain fitur.
-- Folder `styles/` menampung CSS berdasarkan fondasi, komponen, halaman, dan efek.
-- Folder `scripts/` menampung JavaScript berdasarkan core, fitur, layanan, komponen, dan interaksi.
-- Folder `assets/` menampung media; `icons/` tetap menjadi lokasi ikon PWA selama referensinya belum dimigrasikan.
-- Folder `database/` menampung skema, migrasi, kebijakan, dan seed database.
-- Folder `data/` menampung data materi dan konfigurasi.
-- Folder `docs/` menampung dokumentasi teknis dan panduan.
-- Folder `tests/` menampung pengujian.
+- Sumber 16 halaman HTML disimpan di `pages/` dan dikelompokkan berdasarkan nama halaman.
+- Workflow GitHub Pages menyalin HTML dari `pages/` ke root artefak deployment. Karena itu URL publik seperti `/index.html`, `/belajar.html`, dan `/workspace.html` tetap sama.
+- `manifest.webmanifest` dan `sw.js` tetap di root repository dan artefak deployment sebagai entry point PWA.
+- CSS ditempatkan di `styles/`, JavaScript runtime dan tooling di `scripts/`, data materi di `data/`, dan media di `assets/`.
+- Skema SQL aplikasi berada di `database/schema/`. Migrasi yang dikelola Supabase CLI tetap di `supabase/migrations/`.
+- Workflow otomatis hanya mengelola repository ini. Workflow penyalinan dari repository lain sudah dihapus.
 
-## Struktur target
+## Struktur aktual
 
 ```text
-PRATAMA-SPACE/
-├── index.html
+/
+├── README.md
 ├── manifest.webmanifest
 ├── sw.js
-├── README.md
-├── pages/
-│   ├── dashboard/
-│   ├── learning/
-│   │   ├── kanji-library/
-│   │   ├── vocab-library/
-│   │   ├── grammar/
-│   │   ├── flashcards/
-│   │   └── learning-path/
-│   ├── community/
-│   │   ├── members/
-│   │   ├── ranking/
-│   │   ├── smiles/
-│   │   └── activity/
-│   ├── workspace/
-│   │   ├── focus-mode/
-│   │   ├── notes/
-│   │   ├── tasks/
-│   │   └── tools/
-│   ├── finance/
-│   ├── profile/
-│   └── settings/
+├── .github/
+│   └── workflows/
 ├── assets/
-│   ├── images/
-│   ├── avatars/
-│   ├── illustrations/
 │   ├── audio/
+│   ├── avatars/
+│   ├── fonts/
+│   ├── icons/
+│   ├── images/
+│   ├── illustrations/
 │   ├── video/
-│   └── fonts/
-├── styles/
-│   ├── core/
-│   ├── layout/
-│   ├── components/
-│   ├── navigation/
-│   ├── pages/
-│   │   ├── dashboard/
-│   │   ├── learning/
-│   │   ├── community/
-│   │   ├── workspace/
-│   │   ├── finance/
-│   │   └── profile/
-│   └── effects/
-│       ├── liquid-glass/
-│       ├── motion/
-│       ├── transitions/
-│       └── responsive/
-├── scripts/
-│   ├── core/
-│   │   ├── app-init/
-│   │   ├── router/
-│   │   └── auth/
-│   ├── features/
-│   │   ├── learning/
-│   │   ├── community/
-│   │   ├── ranking/
-│   │   ├── workspace/
-│   │   ├── finance/
-│   │   └── profile/
-│   ├── services/
-│   │   ├── supabase/
-│   │   ├── storage/
-│   │   └── synchronization/
-│   ├── components/
-│   └── effects/
+│   └── pratama-welcome.webp
 ├── data/
+│   ├── configuration/
+│   ├── grammar/
 │   ├── kanji/
 │   ├── vocabulary/
-│   ├── grammar/
-│   └── configuration/
+│   └── smiles-jpy-idr.json
 ├── database/
 │   ├── migrations/
-│   ├── schema/
 │   ├── policies/
+│   ├── schema/
 │   └── seeds/
 ├── docs/
 │   ├── architecture/
-│   ├── features/
+│   ├── changelog/
 │   ├── database/
-│   └── changelog/
+│   └── features/
+├── pages/
+│   ├── index.html
+│   ├── belajar.html
+│   ├── financial.html
+│   ├── flashcards.html
+│   ├── guestbook.html
+│   ├── keahlian.html
+│   ├── kontak.html
+│   ├── kosakata.html
+│   ├── peringkat.html
+│   ├── profil.html
+│   ├── proyek.html
+│   ├── replay.html
+│   ├── shopping.html
+│   ├── tatabahasa.html
+│   ├── tentang.html
+│   └── workspace.html
+├── scripts/
+│   ├── core/
+│   ├── effects/
+│   ├── features/
+│   ├── services/
+│   ├── update-news.mjs
+│   └── update-smiles-rate.py
+├── styles/
+│   ├── components/
+│   ├── core/
+│   ├── effects/
+│   ├── layout/
+│   ├── navigation/
+│   └── pages/
+├── supabase/
+│   └── migrations/
 └── tests/
     ├── components/
     ├── features/
     └── integration/
 ```
 
-## Pemetaan file saat ini ke lokasi target
+## Lokasi file runtime utama
 
-### Halaman
-- Dashboard: `index.html`
-- Pusat belajar: `belajar.html`
-- Flashcards dan kuis: `flashcards.html`
-- Kosakata: `kosakata.html`
-- Tata bahasa: `tatabahasa.html`
-- Komunitas/guestbook: `guestbook.html`
-- Peringkat: `peringkat.html`
-- Workspace: `workspace.html`
-- Keuangan: `financial.html`, `replay.html`, `shopping.html`
-- Profil: `profil.html`, `tentang.html`, `keahlian.html`, `proyek.html`, `kontak.html`
+### Stylesheet
+
+- `styles/core/style.css`
+- `styles/layout/chrome.css`, `styles/layout/multipage.css`
+- `styles/components/app-shell.css`
+- `styles/effects/liquid-glass/liquid-glass.css`, `styles/effects/motion/kanji-motion.css`
+- `styles/pages/learning/`
+- `styles/pages/community/`
+- `styles/pages/finance/`
+- `styles/pages/shopping/`
+- `styles/pages/workspace/`
 
 ### JavaScript
-- Core dan shell: `app-shell.js`, `app.js`, `chrome.js`, `page-navigation.js`, `i18n.js`, `sound-manager.js`, `settings.js`
-- Autentikasi dan sinkronisasi: `auth-gate.js`, `supabase-config.js`, `academy-data.js`
-- Learning: `belajar.js`, `flashcards.js`, `kanji-learning.js`, `kanji-motion.js`, `vocab.js`, `tata.js`
-- Community dan ranking: `community.js`, `ranking.js`
-- Workspace: `workspace-timer.js`
-- Finance: `financial-access.js`, `crypto-replay.js`, `replay-enhancements.js`, `replay-terminal.js`, `jpy-market.js`, `oanda-worker.js`, `twelvedata-worker.js`
-- Shopping: `shopping.js`
 
-### CSS
-- Fondasi dan layout: `style.css`, `multipage.css`, `chrome.css`, `app-shell.css`
-- Efek: `liquid-glass.css`, `kanji-motion.css`
-- Learning: `flashcards.css`, `kanji-learning.css`, `kanji-card-design.css`
-- Community/ranking: `community.css`, `ranking.css`, `smiles-guide.css`
-- Workspace: `workspace-timer.css`
-- Finance: `financial.css`, `crypto-replay.css`, `replay-enhancements.css`, `replay-terminal.css`, `replay-fullscreen.css`, `jpy-market.css`
-- Shopping: `shopping.css`
+- `scripts/core/`: shell, autentikasi, navigasi, chrome, i18n, dan utilitas aplikasi.
+- `scripts/features/learning/`: pusat belajar, flashcards, kanji, kosakata, tata bahasa, dan sinkronisasi data akademi.
+- `scripts/features/community/`: komunitas dan peringkat.
+- `scripts/features/finance/`: market, replay, dan akses fitur keuangan.
+- `scripts/features/profile/`: pengaturan profil.
+- `scripts/features/shopping/` dan `scripts/features/workspace/`: fitur masing-masing.
+- `scripts/services/supabase/`: konfigurasi Supabase.
+- `scripts/services/finance/`: konfigurasi dan source worker untuk layanan market.
 
-### Data, database, aset, dan dokumentasi
-- Data materi: `kanji-n4-data.js`, `vocab-n4-data.js`, `vocab-n5-data.js`, `tata-n5-data.js`, `academy-data.js`
-- JSON data: `berita.json`, `data/smiles-jpy-idr.json`
-- SQL: `database/schema/*.sql`, `supabase/migrations/*.sql`
-- Konfigurasi API: `forex-api-config.js`, `idr-api-config.js`
-- Dokumentasi: `docs/architecture/DESIGN_NOTES.md`, `docs/features/FOREX_SETUP.md`, `docs/database/SUPABASE_SETUP.md`
-- Aset: `assets/`, `icons/`, `foto-rendi.png`, `musik.mp3`, dan dua gambar unggahan di root.
+## Build dan deployment
 
-## Status migrasi
+Workflow `.github/workflows/deploy-pages.yml` membentuk artefak situs di `_site/`:
+1. Menyalin aset, script, data, stylesheet, konfigurasi, dan file pendukung ke `_site/`.
+2. Menyalin seluruh `pages/*.html` ke root `_site/`.
+3. Mengunggah `_site/` ke GitHub Pages.
 
-Struktur folder tujuan sudah dibuat. File runtime yang masih dipanggil menggunakan jalur root **belum dipindahkan**. Pemindahan massal tanpa memperbarui semua HTML, import JavaScript, URL aset di CSS, manifest, workflow GitHub Actions, dan daftar cache Service Worker dapat membuat website/PWA gagal dimuat.
+Langkah kedua penting: browser tetap menerima HTML di root URL, sehingga path relatif aset, navigasi internal, manifest, dan service worker tetap mengarah ke lokasi publik yang sama.
 
-Karena itu, struktur ini adalah fondasi pengelompokan dan peta migrasi; tahap pemindahan file harus dilakukan secara terukur per kelompok, lalu diverifikasi sebelum file sumber lama dihapus.
+Untuk preview lokal dengan struktur deployment yang sama, jalankan dari root repository:
 
-## Checklist migrasi berikutnya
+```bash
+mkdir -p _site
+rsync -a --exclude='.git' --exclude='pages' --exclude='_site' ./ _site/
+cp pages/*.html _site/
+python -m http.server 8000 --directory _site
+```
 
-1. Inventarisasi seluruh referensi file, termasuk pemanggilan dinamis dan `url(...)` CSS.
-2. Pindahkan satu kelompok pada satu waktu.
-3. Perbarui seluruh referensi relatif pada HTML, CSS, JavaScript, manifest, worker, dan workflow.
-4. Perbarui `CORE` dan versi cache di `sw.js`.
-5. Uji semua halaman, navigasi, login, sinkronisasi Supabase, PWA install, dan offline fallback.
-6. Hapus salinan lama hanya setelah semua pemeriksaan lulus.
+## Referensi dan cache
+
+Setiap pemindahan stylesheet, script, ikon, gambar, atau data harus disertai pembaruan referensi halaman, konfigurasi terkait, dan daftar precache pada `sw.js`. Naikkan `CACHE_VERSION` saat merilis perubahan aset agar perangkat pengguna mengambil cache baru.
+
+## Catatan kompatibilitas
+
+Jangan mengubah workflow deployment menjadi upload langsung dari root repository, karena HTML sekarang berada di `pages/`. Jika workflow tidak membentuk artefak `_site/` dan menyalin halaman ke root artefak, GitHub Pages tidak akan menemukan `index.html` di root situs.

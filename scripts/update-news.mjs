@@ -1,6 +1,6 @@
-// Mengambil RSS dari media luar dan menulis berita.json. Dijalankan oleh GitHub Actions.
+// Mengambil RSS dari media luar dan menulis data/configuration/berita.json. Dijalankan oleh GitHub Actions.
 // Hanya judul, ringkasan pendek, tanggal, dan tautan ke sumber yang disimpan.
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 
 export const FEEDS = [
   // Bahasa Indonesia — alamat dari halaman RSS resmi ANTARA (https://www.antaranews.com/rss)
@@ -42,12 +42,13 @@ async function main() {
       console.log('OK  ', feed.source);
     } catch (e) { console.warn('GAGAL', feed.source, e.message); }
   }
-  if (!items.length) { console.error('Tidak ada berita terambil; berita.json lama dipertahankan.'); return; }
+  if (!items.length) { console.error('Tidak ada berita terambil; data/configuration/berita.json lama dipertahankan.'); return; }
   const out = [];
   for (const cat of ['terkini', 'dunia', 'teknologi', 'jepang']) {
     out.push(...items.filter((i) => i.cat === cat).sort((a, b) => b.date.localeCompare(a.date)).slice(0, MAX_PER_CAT));
   }
-  writeFileSync('berita.json', JSON.stringify({ updated: new Date().toISOString(), items: out }, null, 1) + '\n');
+  mkdirSync('data/configuration', { recursive: true });
+  writeFileSync('data/configuration/berita.json', JSON.stringify({ updated: new Date().toISOString(), items: out }, null, 1) + '\n');
   console.log('Tersimpan', out.length, 'berita');
 }
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) main();
