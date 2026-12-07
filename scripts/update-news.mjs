@@ -36,7 +36,7 @@ async function main() {
   const items = [];
   for (const feed of FEEDS) {
     try {
-      const res = await fetch(feed.url, { headers: { 'user-agent': 'PratamaSpaceNewsBot/1.0 (+https://github.com/RENDIPRATAMA955/pusatkita)' }, signal: AbortSignal.timeout(20000) });
+      const res = await fetch(feed.url, { headers: { 'user-agent': 'PratamaSpaceNewsBot/1.0 (+https://github.com/RENDIPRATAMA955/-)' }, signal: AbortSignal.timeout(20000) });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       parseFeed(await res.text()).slice(0, PER_FEED).forEach((i) => items.push({ ...i, cat: feed.cat, source: feed.source }));
       console.log('OK  ', feed.source);
