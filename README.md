@@ -97,14 +97,22 @@ Riwayat kesalahan disimpan lokal sebagai cadangan dan disinkronkan ke Supabase s
    ```bash
    cd pratama-space-repository
    ```
-3. Bentuk folder preview dan jalankan server lokal dengan perintah berikut (perlu `rsync` dan Python):\n   ```bash\n   mkdir -p _site\n   rsync -a --exclude='.git' --exclude='pages' --exclude='_site' ./ _site/\n   cp pages/*.html _site/\n   python -m http.server 8000 --directory _site\n   ```\n4. Buka `http://localhost:8000`.
+3. Bentuk folder preview dan jalankan server lokal dengan perintah berikut (perlu `rsync` dan Python):
+
+   ```bash
+   mkdir -p _site
+   rsync -a --exclude='.git' --exclude='pages' --exclude='_site' ./ _site/
+   cp pages/*.html _site/
+   python -m http.server 8000 --directory _site
+   ```
+4. Buka `http://localhost:8000`.
 
 ## Deployment melalui GitHub Pages
 
 1. Buka **Settings → Pages** pada repositori.
-2. Pada **Build and deployment**, pilih **Deploy from a branch**.
-3. Pilih branch `main` dan folder `/(root)`.
-4. Simpan pengaturan dan tunggu proses deployment selesai.
+2. Pada **Build and deployment**, pilih **GitHub Actions** sebagai source deployment.
+3. Pastikan workflow `.github/workflows/deploy-pages.yml` aktif.
+4. Setelah perubahan masuk ke `main`, pantau workflow **Deploy PRATAMA SPACE to GitHub Pages** pada tab **Actions** sampai berstatus berhasil.
 
 ## Konfigurasi Akun dan Komunitas
 
