@@ -59,16 +59,14 @@ Setelah mengubah file CSS atau JS, naikkan `CACHE_VERSION` di `sw.js` supaya per
 
 ## Struktur proyek
 
-- `index.html`, `flashcards.html`, `workspace.html`, `guestbook.html`, `profil.html`: lima tab utama.
-- `tentang.html`, `keahlian.html`, `proyek.html`, `kontak.html`: sub-halaman Profil.
-- `styles/components/app-shell.css` dan `scripts/core/app-shell.js`: tab bawah, dashboard, hub Profil, tombol pasang, dan pendaftaran service worker.
-- `styles/layout/chrome.css` dan `scripts/core/chrome.js`: bingkai yang sama di semua halaman (navbar, menu, pemutar musik, latar bintang, footer). Ubah tampilan bingkai cukup di sini. Di HTML, `styles/layout/chrome.css` harus dimuat tepat setelah `styles/core/style.css`.
-- `styles/core/style.css` dan `styles/layout/multipage.css`: gaya visual umum. `styles/pages/learning/flashcards.css`: gaya khusus Flashcards.
-- `scripts/core/app.js`: timer, catatan, tugas, dan Guestbook. `scripts/features/learning/flashcards.js`: logika Flashcards.
-- `scripts/core/page-navigation.js`: membuka setiap halaman dari atas.
-- `manifest.webmanifest`, `sw.js`, `icons/`: PWA.
-- `scripts/services/supabase/supabase-config.js`, `database/schema/supabase-schema.sql`, `database/schema/community-schema.sql`, `docs/database/SUPABASE_SETUP.md`: konfigurasi Supabase dan migrasi komunitas.\n- `scripts/features/community/community.js`, `styles/pages/community/community.css`: Google Auth, profil publik, komentar, balasan, dan pencarian pengguna.
-- `assets/images/foto-rendi.png`, `assets/audio/musik.mp3`: aset.
+- **Halaman publik:** seluruh file HTML tetap berada di root agar URL GitHub Pages, tautan internal, bookmark, dan PWA tidak berubah.
+- **Stylesheet:** `styles/` mengelompokkan CSS inti, layout, komponen, efek, serta gaya tiap fitur.
+- **JavaScript:** `scripts/` mengelompokkan core aplikasi, fitur learning/community/finance/workspace, layanan, dan worker.
+- **Materi dan konfigurasi:** `data/` berisi data kanji, kosakata, tata bahasa, berita, dan kurs.
+- **Media:** `assets/` berisi gambar, ikon PWA, audio, dan media lainnya.
+- **Database:** `database/schema/` berisi skema SQL. Migrasi Supabase tetap berada di `supabase/migrations/` agar kompatibel dengan Supabase CLI.
+- **Dokumentasi dan pemeriksaan:** `docs/` dan `tests/` menyimpan dokumentasi dan struktur pengujian.
+- **PWA:** `manifest.webmanifest` dan `sw.js` tetap di root karena menjadi entry point PWA.
 
 ## PRATAMA ACADEMY — Kanji N5 dan N4
 
@@ -93,11 +91,11 @@ Riwayat kesalahan disimpan lokal sebagai cadangan dan disinkronkan ke Supabase s
 
 1. Clone repositori ini:
    ```bash
-   git clone https://github.com/RENDIPRATAMA955/PUSATKITA.git
+   git clone https://github.com/RENDIPRATAMA955/-.git pratama-space-repository
    ```
 2. Masuk ke folder proyek:
    ```bash
-   cd PUSATKITA
+   cd pratama-space-repository
    ```
 3. Buka `index.html` melalui browser atau gunakan ekstensi server lokal seperti Live Server.
 

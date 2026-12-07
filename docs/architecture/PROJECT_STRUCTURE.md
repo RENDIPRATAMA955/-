@@ -1,162 +1,100 @@
-# Arsitektur Folder PRATAMA SPACE
+# Struktur Repository PRATAMA SPACE
 
-Dokumen ini menjadi peta resmi pengelompokan repository.
+Dokumen ini menjelaskan struktur aktual repository `RENDIPRATAMA955/-`. Repository ini dikelola terpisah dari repository `RENDIPRATAMA955/PRATAMA-SPACE`.
 
-## Prinsip
+## Prinsip penataan
 
-- `index.html`, `manifest.webmanifest`, dan `sw.js` tetap di root sebagai entry point PWA/GitHub Pages.
-- Folder `pages/` menampung halaman HTML berdasarkan domain fitur.
-- Folder `styles/` menampung CSS berdasarkan fondasi, komponen, halaman, dan efek.
-- Folder `scripts/` menampung JavaScript berdasarkan core, fitur, layanan, komponen, dan interaksi.
-- Folder `assets/` menampung media; `icons/` tetap menjadi lokasi ikon PWA selama referensinya belum dimigrasikan.
-- Folder `database/` menampung skema, migrasi, kebijakan, dan seed database.
-- Folder `data/` menampung data materi dan konfigurasi.
-- Folder `docs/` menampung dokumentasi teknis dan panduan.
-- Folder `tests/` menampung pengujian.
+- File HTML publik tetap di root. Nama file seperti `index.html`, `belajar.html`, dan `workspace.html` adalah URL yang sudah digunakan situs; memindahkannya akan mengubah URL publik.
+- `manifest.webmanifest` dan `sw.js` tetap di root sebagai entry point PWA.
+- CSS ditempatkan di `styles/`, JavaScript runtime di `scripts/`, data materi di `data/`, dan media di `assets/`.
+- Skema SQL aplikasi berada di `database/schema/`. Migrasi yang dikelola Supabase CLI tetap di `supabase/migrations/`.
+- Workflow otomatis hanya mengelola repository ini. Workflow penyalinan dari repository lain sudah dihapus.
 
-## Struktur target
+## Struktur aktual
 
 ```text
-PRATAMA-SPACE/
-├── index.html
+/
+├── *.html                         # halaman publik; sengaja tetap di root
+├── README.md
 ├── manifest.webmanifest
 ├── sw.js
-├── README.md
-├── pages/
-│   ├── dashboard/
-│   ├── learning/
-│   │   ├── kanji-library/
-│   │   ├── vocab-library/
-│   │   ├── grammar/
-│   │   ├── flashcards/
-│   │   └── learning-path/
-│   ├── community/
-│   │   ├── members/
-│   │   ├── ranking/
-│   │   ├── smiles/
-│   │   └── activity/
-│   ├── workspace/
-│   │   ├── focus-mode/
-│   │   ├── notes/
-│   │   ├── tasks/
-│   │   └── tools/
-│   ├── finance/
-│   ├── profile/
-│   └── settings/
 ├── assets/
-│   ├── images/
-│   ├── avatars/
-│   ├── illustrations/
 │   ├── audio/
+│   ├── avatars/
+│   ├── fonts/
+│   ├── icons/
+│   ├── images/
+│   ├── illustrations/
 │   ├── video/
-│   └── fonts/
-├── styles/
-│   ├── core/
-│   ├── layout/
-│   ├── components/
-│   ├── navigation/
-│   ├── pages/
-│   │   ├── dashboard/
-│   │   ├── learning/
-│   │   ├── community/
-│   │   ├── workspace/
-│   │   ├── finance/
-│   │   └── profile/
-│   └── effects/
-│       ├── liquid-glass/
-│       ├── motion/
-│       ├── transitions/
-│       └── responsive/
-├── scripts/
-│   ├── core/
-│   │   ├── app-init/
-│   │   ├── router/
-│   │   └── auth/
-│   ├── features/
-│   │   ├── learning/
-│   │   ├── community/
-│   │   ├── ranking/
-│   │   ├── workspace/
-│   │   ├── finance/
-│   │   └── profile/
-│   ├── services/
-│   │   ├── supabase/
-│   │   ├── storage/
-│   │   └── synchronization/
-│   ├── components/
-│   └── effects/
+│   └── pratama-welcome.webp
 ├── data/
-│   ├── kanji/
-│   ├── vocabulary/
-│   ├── grammar/
-│   └── configuration/
+│   ├── configuration/             # berita.json
+│   ├── grammar/                   # data tata bahasa
+│   ├── kanji/                     # data kanji
+│   ├── vocabulary/                # data kosakata
+│   └── smiles-jpy-idr.json
 ├── database/
 │   ├── migrations/
-│   ├── schema/
 │   ├── policies/
+│   ├── schema/
 │   └── seeds/
 ├── docs/
 │   ├── architecture/
-│   ├── features/
+│   ├── changelog/
 │   ├── database/
-│   └── changelog/
+│   └── features/
+├── pages/                         # ruang pengembangan halaman modular berikutnya
+├── scripts/
+│   ├── core/
+│   ├── effects/
+│   ├── features/
+│   ├── services/
+│   ├── update-news.mjs
+│   └── update-smiles-rate.py
+├── styles/
+│   ├── components/
+│   ├── core/
+│   ├── effects/
+│   ├── layout/
+│   ├── navigation/
+│   └── pages/
+├── supabase/
+│   └── migrations/                 # dipertahankan untuk kompatibilitas Supabase CLI
 └── tests/
     ├── components/
     ├── features/
     └── integration/
 ```
 
-## Pemetaan file saat ini ke lokasi target
+## Lokasi file runtime utama
 
-### Halaman
-- Dashboard: `index.html`
-- Pusat belajar: `belajar.html`
-- Flashcards dan kuis: `flashcards.html`
-- Kosakata: `kosakata.html`
-- Tata bahasa: `tatabahasa.html`
-- Komunitas/guestbook: `guestbook.html`
-- Peringkat: `peringkat.html`
-- Workspace: `workspace.html`
-- Keuangan: `financial.html`, `replay.html`, `shopping.html`
-- Profil: `profil.html`, `tentang.html`, `keahlian.html`, `proyek.html`, `kontak.html`
+### Stylesheet
+
+- `styles/core/style.css`
+- `styles/layout/chrome.css`, `styles/layout/multipage.css`
+- `styles/components/app-shell.css`
+- `styles/effects/liquid-glass/liquid-glass.css`, `styles/effects/motion/kanji-motion.css`
+- `styles/pages/learning/`
+- `styles/pages/community/`
+- `styles/pages/finance/`
+- `styles/pages/shopping/`
+- `styles/pages/workspace/`
 
 ### JavaScript
-- Core dan shell: `scripts/core/app-shell.js`, `scripts/core/app.js`, `scripts/core/chrome.js`, `scripts/core/page-navigation.js`, `scripts/core/i18n.js`, `scripts/core/sound-manager.js`, `scripts/features/profile/settings.js`
-- Autentikasi dan sinkronisasi: `scripts/core/auth-gate.js`, `scripts/services/supabase/supabase-config.js`, `scripts/features/learning/academy-data.js`
-- Learning: `scripts/features/learning/belajar.js`, `scripts/features/learning/flashcards.js`, `scripts/features/learning/kanji-learning.js`, `scripts/effects/motion/kanji-motion.js`, `scripts/features/learning/vocab.js`, `scripts/features/learning/tata.js`
-- Community dan ranking: `scripts/features/community/community.js`, `scripts/features/community/ranking.js`
-- Workspace: `scripts/features/workspace/workspace-timer.js`
-- Finance: `scripts/features/finance/financial-access.js`, `scripts/features/finance/crypto-replay.js`, `scripts/features/finance/replay-enhancements.js`, `scripts/features/finance/replay-terminal.js`, `scripts/features/finance/jpy-market.js`, `oanda-worker.js`, `twelvedata-worker.js`
-- Shopping: `scripts/features/shopping/shopping.js`
 
-### CSS
-- Fondasi dan layout: `styles/core/style.css`, `styles/layout/multipage.css`, `styles/layout/chrome.css`, `styles/components/app-shell.css`
-- Efek: `styles/effects/liquid-glass/liquid-glass.css`, `styles/effects/motion/kanji-motion.css`
-- Learning: `styles/pages/learning/flashcards.css`, `styles/pages/learning/kanji-learning.css`, `styles/pages/learning/kanji-card-design.css`
-- Community/ranking: `styles/pages/community/community.css`, `styles/pages/community/ranking.css`, `styles/pages/finance/smiles-guide.css`
-- Workspace: `styles/pages/workspace/workspace-timer.css`
-- Finance: `styles/pages/finance/financial.css`, `styles/pages/finance/crypto-replay.css`, `styles/pages/finance/replay-enhancements.css`, `styles/pages/finance/replay-terminal.css`, `styles/pages/finance/replay-fullscreen.css`, `styles/pages/finance/jpy-market.css`
-- Shopping: `styles/pages/shopping/shopping.css`
+- `scripts/core/`: shell, autentikasi, navigasi, chrome, i18n, dan utilitas aplikasi.
+- `scripts/features/learning/`: pusat belajar, flashcards, kanji, kosakata, tata bahasa, dan sinkronisasi data akademi.
+- `scripts/features/community/`: komunitas dan peringkat.
+- `scripts/features/finance/`: market, replay, dan akses fitur keuangan.
+- `scripts/features/profile/`: pengaturan profil.
+- `scripts/features/shopping/` dan `scripts/features/workspace/`: fitur masing-masing.
+- `scripts/services/supabase/`: konfigurasi Supabase.
+- `scripts/services/finance/`: konfigurasi dan source worker untuk layanan market.
 
-### Data, database, aset, dan dokumentasi
-- Data materi: `data/kanji/kanji-n4-data.js`, `data/vocabulary/vocab-n4-data.js`, `data/vocabulary/vocab-n5-data.js`, `data/grammar/tata-n5-data.js`, `scripts/features/learning/academy-data.js`
-- JSON data: `data/configuration/berita.json`, `data/smiles-jpy-idr.json`
-- SQL: `database/schema/*.sql`, `supabase/migrations/*.sql`
-- Konfigurasi API: `scripts/services/finance/forex-api-config.js`, `scripts/services/finance/idr-api-config.js`
-- Dokumentasi: `docs/architecture/DESIGN_NOTES.md`, `docs/features/FOREX_SETUP.md`, `docs/database/SUPABASE_SETUP.md`
-- Aset: `assets/`, `icons/`, `assets/images/foto-rendi.png`, `assets/audio/musik.mp3`, dan dua gambar unggahan di root.
+## Referensi dan cache
 
-## Status migrasi
+Setiap pemindahan stylesheet, script, ikon, gambar, atau data harus disertai pembaruan referensi HTML, konfigurasi terkait, dan daftar precache pada `sw.js`. Naikkan `CACHE_VERSION` saat merilis perubahan aset agar perangkat pengguna mengambil cache baru.
 
-Struktur folder tujuan sudah dibuat. File runtime yang masih dipanggil menggunakan jalur root **belum dipindahkan**. Pemindahan massal tanpa memperbarui semua HTML, import JavaScript, URL aset di CSS, manifest, workflow GitHub Actions, dan daftar cache Service Worker dapat membuat website/PWA gagal dimuat.
+## Catatan kompatibilitas
 
-Karena itu, struktur ini adalah fondasi pengelompokan dan peta migrasi; tahap pemindahan file harus dilakukan secara terukur per kelompok, lalu diverifikasi sebelum file sumber lama dihapus.
-
-## Checklist migrasi berikutnya
-
-1. Inventarisasi seluruh referensi file, termasuk pemanggilan dinamis dan `url(...)` CSS.
-2. Pindahkan satu kelompok pada satu waktu.
-3. Perbarui seluruh referensi relatif pada HTML, CSS, JavaScript, manifest, worker, dan workflow.
-4. Perbarui `CORE` dan versi cache di `sw.js`.
-5. Uji semua halaman, navigasi, login, sinkronisasi Supabase, PWA install, dan offline fallback.
-6. Hapus salinan lama hanya setelah semua pemeriksaan lulus.
+Folder `pages/` disiapkan untuk pemecahan halaman menjadi modul di masa depan. Saat ini, file HTML runtime tidak dipindahkan ke sana karena mempertahankan URL publik adalah prioritas. Folder `database/migrations/` juga disiapkan untuk migrasi umum, sedangkan migrasi Supabase tetap berada di lokasi standar CLI.
