@@ -1,7 +1,7 @@
 # Setup Google Login, Profil, dan Komunitas — PRATAMA SPACE
 
 ## 1. Jalankan migrasi database
-Buka Supabase Dashboard → SQL Editor. Salin seluruh isi file `community-schema.sql`, lalu Run. Jika setup komunitas sudah pernah dijalankan, cukup jalankan `supabase/migrations/20261206_login_gate.sql` (membuat tabel `user_data`, mengunci baca profil/komentar untuk tamu, dan membuat fungsi `community_preview`). Skrip ini membuat profil publik, username unik, komentar bertingkat, aturan Row Level Security, dan bucket foto profil.
+Buka Supabase Dashboard → SQL Editor. Salin seluruh isi file `database/schema/community-schema.sql`, lalu Run. Jika setup komunitas sudah pernah dijalankan, cukup jalankan `supabase/migrations/20261206_login_gate.sql` (membuat tabel `user_data`, mengunci baca profil/komentar untuk tamu, dan membuat fungsi `community_preview`). Skrip ini membuat profil publik, username unik, komentar bertingkat, aturan Row Level Security, dan bucket foto profil.
 
 ## 2. Aktifkan Google Login di Supabase
 1. Buka Authentication → Providers → Google, lalu aktifkan Google.
